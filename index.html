@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d1d1d">
+<title>Barão Barbearia | Birigui - SP</title>
+<meta name="description" content="Barbearia em Birigui desde 2016. Agende pelo WhatsApp.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ouro:#f6ad00;--fundo:#1d1d1d;--faixa:#131313;--claro:#f4f4f4;--texto:#b5b5b5;--titulo:'Cinzel',Georgia,serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--fundo);color:var(--texto);font:300 1rem/1.7 Montserrat,Arial,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:var(--titulo);line-height:1.15;overflow-wrap:break-word}
+img{max-width:100%}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.caixa{width:min(1080px,100% - 40px);margin-inline:auto}
+
+.hero{display:flex;flex-direction:column;min-height:100vh;min-height:100svh;padding:calc(24px + env(safe-area-inset-top)) 0 48px;
+ background:linear-gradient(rgba(20,20,20,.78),rgba(20,20,20,.55) 55%,rgba(20,20,20,.88)),url('foto.png') center/cover no-repeat,#222;text-align:center;color:var(--claro)}
+.logo{align-self:flex-start;font:900 1.5rem/1 var(--titulo)}
+.logo img{display:block;width:clamp(80px,18vw,120px)}
+.hero-texto{margin-block:auto;padding:40px 0}
+h1{font-size:clamp(2rem,10vw,6rem);font-weight:900;text-transform:uppercase}
+h1 span{display:block;color:var(--ouro)}
+.hero p{font:700 clamp(1.1rem,4vw,1.8rem) var(--titulo);margin-bottom:40px}
+
+.botao{display:inline-block;padding:20px 28px;border:4px double var(--ouro);background:rgba(80,80,80,.55);color:#fff;font-weight:600;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;transition:background .2s,color .2s}
+.botao:hover{background:var(--ouro);color:#111}
+
+.info{background:var(--faixa);padding:36px 0}
+.info ul{list-style:none;display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.info li{display:flex;gap:18px}
+.info svg{width:34px;height:34px;flex:none;fill:none;stroke:var(--ouro);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.info b{display:block;color:var(--claro);font-weight:400;font-size:1.1rem}
+.info small{font-size:.85rem}
+
+section{padding:72px 0}
+.chamada{text-align:center;color:var(--claro);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.9rem;margin-bottom:64px}
+.sobre{max-width:720px}
+.sobre em{color:var(--ouro);font-style:normal;font-weight:600;font-size:.8rem;letter-spacing:.15em;text-transform:uppercase}
+h2{color:var(--claro);font-size:clamp(1.8rem,8vw,3rem)}
+.sobre h2{padding-bottom:18px;margin-bottom:28px;border-bottom:4px double #6b5214}
+.sobre p{margin-bottom:22px}
+.numeros{display:grid;grid-template-columns:1fr 1fr;gap:32px 12px;text-align:center;margin-top:56px}
+.numeros b{display:block;color:#52b380;font-size:clamp(2.2rem,10vw,3.5rem);line-height:1.2}
+.numeros div:last-child{grid-column:1/-1}
+.cards{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{position:relative;text-align:center;padding:48px 24px;border:1px solid #8a6508;outline:1px solid #8a6508;outline-offset:-10px}
+.card::before,.card::after{content:'◆';position:absolute;top:50%;transform:translateY(-50%);color:#b58309;background:var(--fundo);font-size:.7rem}
+.card::before{left:-5px}.card::after{right:-5px}
+.card svg{width:96px;height:96px;fill:none;stroke:var(--ouro);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.card h3{color:var(--ouro);margin:20px 0 12px;font-size:1.4rem}
+
+.precos{background:#f3f3f2;color:#666;border-top:6px solid var(--ouro)}
+.precos h2{color:var(--fundo);text-align:center;text-transform:uppercase;padding:20px 0;margin:0 auto 32px;max-width:640px;border-block:3px solid var(--ouro)}
+.centro{text-align:center;margin-bottom:48px}
+.precos .botao{background:#5f5f5f}
+.precos .botao:hover{background:var(--fundo);color:var(--ouro)}
+.lista{display:grid;gap:8px 56px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.item{display:block;padding:18px 8px;border-radius:6px;transition:background .2s}
+.item:hover{background:#fff}
+.linha{display:flex;align-items:baseline;gap:10px}
+.linha h3{color:var(--fundo);font-size:clamp(1rem,4.6vw,1.3rem);min-width:0}
+.linha i{flex:1;min-width:12px;border-bottom:2px dashed #f3cd70}
+.linha strong{color:var(--fundo);font-weight:400;font-size:clamp(1rem,4.6vw,1.2rem);white-space:nowrap}
+.item p{font-size:.92rem}
+
+footer{text-align:center;padding:48px 20px calc(110px + env(safe-area-inset-bottom));background:var(--faixa);font-size:.9rem}
+footer h2{font-size:1.6rem;margin-bottom:8px}
+.zap{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:50%;background:#1fa855;display:grid;place-items:center;box-shadow:0 6px 18px #0008;z-index:9}
+.zap svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* Fade-in: capa em sequência */
+@keyframes surgir{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.logo,.hero-texto>*{animation:surgir .9s ease both}
+h1{animation-delay:.2s!important}
+.hero p{animation-delay:.5s!important}
+.hero .botao{animation-delay:.8s!important}
+/* Fade-in ao rolar */
+.oculto{opacity:0;transform:translateY(30px)}
+.revelar{transition:opacity .8s ease,transform .8s ease}
+@media(prefers-reduced-motion:reduce){.logo,.hero-texto>*{animation:none}.oculto{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<svg style="display:none">
+ <symbol id="i-zap" viewBox="0 0 24 24"><path d="M3 21l1.6-4.6A9 9 0 1 1 8 19.5z"/><path d="M8.5 8c0 4 3.5 7.5 7.5 7.5l.5-2-2.5-1-1 1c-1.5-.5-2.5-1.5-3-3l1-1-1-2.5z"/></symbol>
+</svg>
+
+<header class="hero">
+ <div class="caixa" style="display:flex">
+  <a class="logo" href="#"><img src="logo.png" alt="Barão Barbearia" onerror="this.parentNode.textContent='BARÃO'"></a>
+ </div>
+ <div class="hero-texto caixa">
+  <h1>A melhor barbearia <span>de Birigui</span></h1>
+  <p>e região!</p>
+  <a class="botao" data-zap>Agendar pelo WhatsApp</a>
+ </div>
+</header>
+
+<main>
+<div class="info">
+ <ul class="caixa">
+  <li><svg><use href="#i-zap"/></svg><div><a data-zap><b>18 99624-1216</b></a><small>Atendimento ao Cliente</small></div></li>
+  <li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><div><b>Rua Barão do Rio Branco</b><small>Fácil Acesso</small></div></li>
+  <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><div><b>Aberto de terça a sábado</b><small>08h às 19h (Último agendamento às 17h)</small></div></li>
+ </ul>
+</div>
+<section class="caixa">
+ <p class="chamada">Cortes de cabelo populares para homens</p>
+ <div class="sobre">
+  <em>◆ Nossa história</em>
+  <h2>Sobre Nós</h2>
+  <p>A Barão Barbearia nasceu em 2016, em Birigui – SP, com o propósito de unir tradição, estilo e atendimento de qualidade, conquistando a confiança de cada cliente.</p>
+  <p>Com experiência, profissionalismo e paixão pelo que faz, a Barão Barbearia cresceu, se consolidou na cidade e hoje atende diversos clientes que valorizam cuidado, personalidade e excelência.</p>
+ </div>
+ <div class="numeros">
+  <div><b>2016</b>Desde</div>
+  <div><b>2</b>Barbeiros Profissionais</div>
+  <div><b>+ de 600</b>Cortes feitos por mês</div>
+ </div>
+</section>
+
+<section class="caixa cards" id="cards" aria-label="Especialidades"></section>
+
+<section class="precos">
+ <div class="caixa">
+  <h2>Serviços da Barbearia</h2>
+  <div class="centro"><a class="botao" data-zap>Marcar horário</a></div>
+  <div class="lista" id="lista"></div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <h2>Barão Barbearia</h2>
+ <p>Rua Barão do Rio Branco, Birigui – SP<br>Terça a sábado, das 08h às 19h</p>
+ <p>© <span id="ano"></span> Barão Barbearia</p>
+</footer>
+
+<a class="zap" data-zap aria-label="Agendar pelo WhatsApp"><svg><use href="#i-zap"/></svg></a>
+
+<script>
+const TELEFONE = '5518996241216';
+const linkZap = msg => `https://wa.me/${TELEFONE}?text=${encodeURIComponent(msg)}`;
+
+const especialidades = [
+ ['"Barbateria"', 'Tratamento de barba com cremes, toalha quente e relaxamento total',
+  '<path d="M14 14c2 26 8 46 34 50 26-4 32-24 34-50-8 18-18 12-34 16-16-4-26 2-34-16zM30 42q10-10 18 0q8-10 18 0q-10 8-18 0q-8 8-18 0"/>'],
+ ['Corte de Cabelo', 'Cortes de cabelo com estilo e precisão',
+  '<circle cx="24" cy="70" r="10"/><circle cx="72" cy="70" r="10"/><path d="M31 63L70 12M65 63L26 12"/>'],
+ ['Aparar a Barba', 'Aparo de barba com definição e acabamento impecável',
+  '<path d="M14 24c0 30 10 48 34 48s34-18 34-48c-6 30-20 28-34 28s-28 2-34-28zM30 42q18-16 36 0q-18-6-36 0"/>'],
+ ['Cortes Navalhados', 'Cortes navalhados para um visual marcante',
+  '<path d="M16 14l12-4 42 48-8 6zM66 60l12 12M10 70q34 16 68-4"/>']
+];
+
+const servicos = [
+ ['Corte de cabelo', 35, 'Corte simples com praticidade e ótimo acabamento'],
+ ['Barba', 35, 'Aparo de bigode com definição e cuidado'],
+ ['Sobrancelha', 15, 'Retire os excessos e deixe a sobrancelha uniforme'],
+ ['Pezinho/Acabamento', 15, 'Faça o acabamento do seu cabelo para mantê-lo desenhado'],
+ ['Relaxamento', 45, 'Faça o corte do seu cabelo junto do nosso relaxamento especial'],
+ ['Combo Mensal 1', 65, '2 cortes de cabelo'],
+ ['Combo Mensal 2', 120, '4 barbas'],
+ ['Combo Mensal 3', 165, '4 barbas + 2 cortes de cabelo']
+];
+
+document.getElementById('cards').innerHTML = especialidades.map(([nome, desc, icone]) =>
+ `<article class="card"><svg viewBox="0 0 96 96" aria-hidden="true">${icone}</svg><h3>${nome}</h3><p>${desc}</p></article>`).join('');
+
+const real = v => v.toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
+
+document.getElementById('lista').innerHTML = servicos.map(([nome, preco, desc]) =>
+ `<a class="item" data-zap="${nome}"><div class="linha"><h3>${nome}</h3><i></i><strong>${real(preco)}</strong></div><p>${desc}</p></a>`).join('');
+
+document.querySelectorAll('[data-zap]').forEach(a => {
+ const servico = a.dataset.zap;
+ a.href = linkZap(servico ? `Olá! Quero agendar: ${servico}.` : 'Olá! Quero agendar um horário.');
+ a.target = '_blank';
+ a.rel = 'noopener';
+});
+
+document.getElementById('ano').textContent = new Date().getFullYear();
+
+// Fade-in ao rolar a tela
+if ('IntersectionObserver' in window) {
+ const observador = new IntersectionObserver(entradas => entradas.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.remove('oculto');
+  observador.unobserve(e.target);
+ }), {threshold: 0.15});
+ document.querySelectorAll('.info li, .chamada, .sobre > *, .numeros > div, .card, .precos h2, .centro, .item, footer > *').forEach(el => {
+  el.classList.add('revelar', 'oculto');
+  observador.observe(el);
+ });
+}
+</script>
+</body>
+</html>
